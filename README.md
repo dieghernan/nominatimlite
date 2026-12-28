@@ -6,20 +6,18 @@
 
 <!-- badges: start -->
 
-[![CRAN
-status](https://www.r-pkg.org/badges/version/nominatimlite)](https://CRAN.R-project.org/package=nominatimlite)
-[![CRAN
-results](https://badges.cranchecks.info/worst/nominatimlite.svg)](https://cran.r-project.org/web/checks/check_results_nominatimlite.html)
+[![CRAN-status](https://www.r-pkg.org/badges/version/nominatimlite)](https://CRAN.R-project.org/package=nominatimlite)
+[![CRAN-results](https://badges.cranchecks.info/worst/nominatimlite.svg)](https://cran.r-project.org/web/checks/check_results_nominatimlite.html)
 [![Downloads](https://cranlogs.r-pkg.org/badges/nominatimlite)](https://CRAN.R-project.org/package=nominatimlite)
-[![Nominatim-version](https://img.shields.io/badge/Nominatim-%E2%89%A5_4.4.0-blue)](https://nominatim.org/release-docs/develop/api/Overview/)
+[![r-universe](https://dieghernan.r-universe.dev/badges/nominatimlite)](https://dieghernan.r-universe.dev/nominatimlite)
 [![R-CMD-check](https://github.com/dieghernan/nominatimlite/actions/workflows/check-full.yaml/badge.svg)](https://github.com/dieghernan/nominatimlite/actions/workflows/check-full.yaml)
 [![codecov](https://codecov.io/gh/dieghernan/nominatimlite/branch/main/graph/badge.svg?token=jSZ4RIsj91)](https://app.codecov.io/gh/dieghernan/nominatimlite)
-[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/nominatimlite/badge)](https://www.codefactor.io/repository/github/dieghernan/nominatimlite)
-[![r-universe](https://dieghernan.r-universe.dev/badges/nominatimlite)](https://dieghernan.r-universe.dev/nominatimlite)
+[![DOI](https://img.shields.io/badge/DOI-10.32614/CRAN.package.nominatimlite-blue)](https://doi.org/10.32614/CRAN.package.nominatimlite)
 [![Project Status: Active – The project has reached a stable, usable
 state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
-[![DOI](https://img.shields.io/badge/DOI-10.32614/CRAN.package.nominatimlite-blue)](https://doi.org/10.32614/CRAN.package.nominatimlite)
+[![Nominatim-version](https://img.shields.io/badge/Nominatim-%E2%89%A5_4.4.0-blue)](https://nominatim.org/release-docs/develop/api/Overview/)
+[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/nominatimlite/badge)](https://www.codefactor.io/repository/github/dieghernan/nominatimlite)
 [![status](https://tinyverse.netlify.app/status/nominatimlite)](https://CRAN.R-project.org/package=nominatimlite)
 
 <!-- badges: end -->
@@ -47,23 +45,6 @@ and reverse geocodes geographic coordinates.
 **curl** package. This makes the package useful in environments where
 **curl** is not available. API requests use base **R** functions
 instead.
-
-## Recommended packages
-
-Related packages provide broader interfaces to geocoding services and
-**OpenStreetMap** data:
-
-- [**tidygeocoder**](https://jessecambon.github.io/tidygeocoder/)
-  ([Cambon et al. 2021](#ref-R-tidygeocoder)) provides an interface to
-  geocoding services such as **Nominatim**, **Google**, **TomTom** and
-  **Mapbox**.
-- [**osmdata**](https://docs.ropensci.org/osmdata/) ([Padgham et al.
-  2017](#ref-R-osmdata)) downloads spatial data from **OpenStreetMap**
-  with the [**Overpass**
-  API](https://wiki.openstreetmap.org/wiki/Overpass_API).
-- [**arcgeocoder**](https://dieghernan.github.io/arcgeocoder/)
-  ([Hernangómez 2024](#ref-R-arcgeocoder)) provides a lightweight
-  interface for geocoding with the **ArcGIS REST API** service.
 
 ## Installation
 
@@ -233,6 +214,31 @@ Table 2: Reverse-geocoded addresses.
 See the [**Nominatim search API**
 documentation](https://nominatim.org/release-docs/latest/api/Search/)
 for additional parameters to pass to `custom_query`.
+
+## Recommended packages
+
+Related packages provide broader interfaces to geocoding services and
+**OpenStreetMap** data:
+
+- [**tidygeocoder**](https://jessecambon.github.io/tidygeocoder/)
+  ([Cambon et al. 2021](#ref-R-tidygeocoder)) provides an interface to
+  geocoding services such as **Nominatim**, **Google**, **TomTom** and
+  **Mapbox**.
+- [**osmdata**](https://docs.ropensci.org/osmdata/) ([Padgham et al.
+  2017](#ref-R-osmdata)) downloads spatial data from **OpenStreetMap**
+  with the [**Overpass**
+  API](https://wiki.openstreetmap.org/wiki/Overpass_API).
+- [**arcgeocoder**](https://dieghernan.github.io/arcgeocoder/)
+  ([Hernangómez 2024](#ref-R-arcgeocoder)) provides a lightweight
+  interface for geocoding with the **ArcGIS REST API** service.
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/dieghernan/nominatimlite/issues) and see the
+[contributing
+guide](https://dieghernan.github.io/nominatimlite/CONTRIBUTING.html)
+before proposing changes.
 
 ## Citation
 
