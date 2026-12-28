@@ -23,9 +23,8 @@
 #' [geo_lite()] for finding objects when their OSM identifiers are unknown.
 #'
 #' @family lookup
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf nominatim_check_access()
 #' \donttest{

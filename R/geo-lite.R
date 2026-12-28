@@ -45,9 +45,8 @@
 #' [geo_amenity()] for searching amenities within a bounding box.
 #'
 #' @family geocoding
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf nominatim_check_access()
 #' \donttest{

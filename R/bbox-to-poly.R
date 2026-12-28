@@ -22,9 +22,8 @@
 #' [sf::st_as_sfc()] and [sf::st_sfc()].
 #'
 #' @family spatial
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf nominatim_check_access() && requireNamespace("ggplot2")
 #' # Convert the bounding box for Germany.

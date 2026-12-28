@@ -11,20 +11,6 @@
 #' See <https://nominatim.org/release-docs/latest/api/Reverse/> for additional
 #' parameters to pass to `custom_query`.
 #'
-#' @param lat A numeric vector of latitude values in the range
-#'   \eqn{\left[-90, 90 \right]}.
-#' @param long A numeric vector of longitude values in the range
-#'   \eqn{\left[-180, 180 \right]}.
-#' @param address A character string specifying the name of the address column
-#'   in the output. Defaults to `"address"`.
-#' @param return_coords A logical value indicating whether to return the input
-#'   coordinates with the results.
-#' @param custom_query A named list of API-specific parameters, for example
-#'   `list(zoom = 3)`. See **Details**.
-#' @inheritParams geo_lite
-#'
-#' @inherit geo_lite return
-#'
 #' @section About zooming:
 #'
 #' Set `custom_query = list(zoom = 3)` to adjust the output. Selected zoom
@@ -48,13 +34,26 @@
 #'
 #' ```
 #'
+#' @param lat A numeric vector of latitude values in the range
+#'   \eqn{\left[-90, 90 \right]}.
+#' @param long A numeric vector of longitude values in the range
+#'   \eqn{\left[-180, 180 \right]}.
+#' @param address A character string specifying the name of the address column
+#'   in the output. Defaults to `"address"`.
+#' @param return_coords A logical value indicating whether to return the input
+#'   coordinates with the results.
+#' @param custom_query A named list of API-specific parameters, for example
+#'   `list(zoom = 3)`. See **Details**.
+#' @inheritParams geo_lite
+#'
+#' @inherit geo_lite return
+#'
 #' @seealso
 #' [geo_lite()] for geocoding addresses.
 #'
 #' @family reverse
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf nominatim_check_access()
 #' \donttest{

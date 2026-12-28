@@ -10,17 +10,6 @@
 #'
 #' @inherit geo_lite details
 #'
-#' @param full_results A logical value indicating whether to return all
-#'   available fields from the Nominatim API. If `FALSE`, only query metadata,
-#'   geometry and requested address columns are returned.
-#' @param points_only A logical value indicating whether to return only point
-#'   geometries. If `FALSE`, the API may return other geometry types. See
-#'   **About geometry types**.
-#' @inheritParams geo_lite
-#'
-#' @returns
-#' An [`sf`][sf::st_sf] object with the results that match the query.
-#'
 #' @section About geometry types:
 #'
 #' The `points_only` argument controls whether the results contain only points.
@@ -34,11 +23,21 @@
 #' This function is vectorized, allowing multiple addresses to be searched.
 #' With `points_only = FALSE`, multiple geometry types may be returned.
 #'
+#' @param full_results A logical value indicating whether to return all
+#'   available fields from the Nominatim API. If `FALSE`, only query metadata,
+#'   geometry and requested address columns are returned.
+#' @param points_only A logical value indicating whether to return only point
+#'   geometries. If `FALSE`, the API may return other geometry types. See
+#'   **About geometry types**.
+#' @inheritParams geo_lite
+#'
+#' @returns
+#' An [`sf`][sf::st_sf] object with the results that match the query.
+#'
 #' @family geocoding
 #' @family spatial
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf nominatim_check_access()
 #' \donttest{

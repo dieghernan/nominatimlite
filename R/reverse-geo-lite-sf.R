@@ -19,9 +19,8 @@
 #'
 #' @family reverse
 #' @family spatial
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf nominatim_check_access()
 #' \donttest{
