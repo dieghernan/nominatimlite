@@ -212,7 +212,7 @@
   },
   "applicationCategory": "cartography",
   "keywords": ["api", "cran", "geocoding", "nominatim", "openstreetmap", "r", "r-package", "reverse-geocoding", "rstats", "spatial"],
-  "fileSize": "298.714KB",
+  "fileSize": "298.605KB",
   "citation": [
     {
       "@type": "SoftwareSourceCode",
