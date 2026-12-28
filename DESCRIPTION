@@ -49,7 +49,5 @@ Copyright: See file inst/COPYRIGHTS.
 Encoding: UTF-8
 LazyData: true
 X-schema.org-applicationCategory: cartography
-X-schema.org-keywords: r, openstreetmap, address, coordinates, nominatim,
-    reverse-search, rstats, r-package, cran, api-wrapper, api, geocoder,
-    geocoding, gis, reverse-geocoder, reverse-geocoding, shapefile,
-    spatial
+X-schema.org-keywords: api, cran, geocoding, nominatim, openstreetmap, r,
+    r-package, reverse-geocoding, rstats, spatial

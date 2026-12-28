@@ -47,23 +47,15 @@ contact:
   email: diego.hernangomezherrero@gmail.com
   orcid: https://orcid.org/0000-0001-8457-4658
 keywords:
-- r
-- openstreetmap
-- address
-- coordinates
-- nominatim
-- reverse-search
-- rstats
-- r-package
-- cran
-- api-wrapper
 - api
-- geocoder
+- cran
 - geocoding
-- gis
-- reverse-geocoder
+- nominatim
+- openstreetmap
+- r
+- r-package
 - reverse-geocoding
-- shapefile
+- rstats
 - spatial
 references:
 - type: software
