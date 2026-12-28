@@ -64,8 +64,8 @@ CRAN release: 2024-07-19
   and
   [`geo_address_lookup_sf()`](https://dieghernan.github.io/nominatimlite/dev/reference/geo_address_lookup_sf.md)
   now validate long OSM IDs without crashing
-  ([\#47](https://github.com/dieghernan/nominatimlite/issues/47),
-  reported by [@lshydro](https://github.com/lshydro)).
+  ([@lshydro](https://github.com/lshydro),
+  [\#47](https://github.com/dieghernan/nominatimlite/issues/47)).
 
 ## nominatimlite 0.4.0
 
@@ -89,8 +89,16 @@ CRAN release: 2024-05-27
 
 - The `nominatim_server` argument allows **nominatimlite** to use a
   local server
-  ([\#42](https://github.com/dieghernan/nominatimlite/issues/42),
-  [@alexwhitedatamine](https://github.com/alexwhitedatamine)).
+  ([@alexwhitedatamine](https://github.com/alexwhitedatamine),
+  [\#42](https://github.com/dieghernan/nominatimlite/issues/42)).
+
+- Unnesting fields requested with
+  `custom_query = list(extratags = TRUE)` is improved.
+
+- The
+  [`nominatimlite::osm_amenities`](https://dieghernan.github.io/nominatimlite/dev/reference/osm_amenities.md)
+  dataset has been reintroduced with updated data and additional
+  description fields.
 
 - [`geo_amenity()`](https://dieghernan.github.io/nominatimlite/dev/reference/geo_amenity.md)
   and
@@ -105,14 +113,6 @@ CRAN release: 2024-05-27
   and
   [`geo_lite_struct_sf()`](https://dieghernan.github.io/nominatimlite/dev/reference/geo_lite_struct_sf.md)
   are new functions for structured address searches.
-
-- The
-  [`nominatimlite::osm_amenities`](https://dieghernan.github.io/nominatimlite/dev/reference/osm_amenities.md)
-  dataset has been reintroduced with updated data and additional
-  description fields.
-
-- Unnesting fields requested with
-  `custom_query = list(extratags = TRUE)` is improved.
 
 ## nominatimlite 0.3.0
 
@@ -224,8 +224,8 @@ CRAN release: 2021-09-16
   and
   [`geo_amenity_sf()`](https://dieghernan.github.io/nominatimlite/dev/reference/geo_amenity_sf.md).
 - Renamed the `polygon` argument to `points_only`
-  ([\#8](https://github.com/dieghernan/nominatimlite/issues/8), thanks
-  to [@jlacko](https://github.com/jlacko)).
+  ([@jlacko](https://github.com/jlacko),
+  [\#8](https://github.com/dieghernan/nominatimlite/issues/8)).
 - The package now fails gracefully when the API endpoint is unreachable.
 
 ## nominatimlite 0.0.1
