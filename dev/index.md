@@ -24,23 +24,6 @@ and reverse geocodes geographic coordinates.
 **curl** is not available. API requests use base **R** functions
 instead.
 
-## Recommended packages
-
-Related packages provide broader interfaces to geocoding services and
-**OpenStreetMap** data:
-
-- [**tidygeocoder**](https://jessecambon.github.io/tidygeocoder/)
-  ([Cambon et al. 2021](#ref-R-tidygeocoder)) provides an interface to
-  geocoding services such as **Nominatim**, **Google**, **TomTom** and
-  **Mapbox**.
-- [**osmdata**](https://docs.ropensci.org/osmdata/) ([Padgham et al.
-  2017](#ref-R-osmdata)) downloads spatial data from **OpenStreetMap**
-  with the [**Overpass**
-  API](https://wiki.openstreetmap.org/wiki/Overpass_API).
-- [**arcgeocoder**](https://dieghernan.github.io/arcgeocoder/)
-  ([Hernangómez 2024](#ref-R-arcgeocoder)) provides a lightweight
-  interface for geocoding with the **ArcGIS REST API** service.
-
 ## Installation
 
 See the documentation for the development version at
@@ -201,6 +184,31 @@ Table 2: Reverse-geocoded addresses.
 See the [**Nominatim search API**
 documentation](https://nominatim.org/release-docs/latest/api/Search/)
 for additional parameters to pass to `custom_query`.
+
+## Recommended packages
+
+Related packages provide broader interfaces to geocoding services and
+**OpenStreetMap** data:
+
+- [**tidygeocoder**](https://jessecambon.github.io/tidygeocoder/)
+  ([Cambon et al. 2021](#ref-R-tidygeocoder)) provides an interface to
+  geocoding services such as **Nominatim**, **Google**, **TomTom** and
+  **Mapbox**.
+- [**osmdata**](https://docs.ropensci.org/osmdata/) ([Padgham et al.
+  2017](#ref-R-osmdata)) downloads spatial data from **OpenStreetMap**
+  with the [**Overpass**
+  API](https://wiki.openstreetmap.org/wiki/Overpass_API).
+- [**arcgeocoder**](https://dieghernan.github.io/arcgeocoder/)
+  ([Hernangómez 2024](#ref-R-arcgeocoder)) provides a lightweight
+  interface for geocoding with the **ArcGIS REST API** service.
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/dieghernan/nominatimlite/issues) and see the
+[contributing
+guide](https://dieghernan.github.io/nominatimlite/CONTRIBUTING.html)
+before proposing changes.
 
 ## Citation
 
