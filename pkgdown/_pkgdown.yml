@@ -1,5 +1,11 @@
 url: https://dieghernan.github.io/nominatimlite
 
+development:
+  mode: auto
+
+repo:
+  branch: main
+
 template:
   bootstrap: 5
   package: gitdevr
@@ -13,12 +19,6 @@ template:
     twitter:
       creator: '@dhernangomez'
       card: summary_large_image
-
-development:
-  mode: auto
-
-repo:
-  branch: main
 
 home:
   title: nominatimlite | Interface to the Nominatim API
