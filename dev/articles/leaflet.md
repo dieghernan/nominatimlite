@@ -31,7 +31,7 @@ eiffel_tower <- geo_lite_sf(
 
 # Step 2: Look up coffee shops and restaurants nearby.
 
-# Create a buffer of 1 km around the Eiffel Tower.
+# Create a 1,000-unit buffer around the Eiffel Tower's centroid in EPSG:3857.
 buff <- eiffel_tower |>
   st_transform(3857) |>
   st_centroid() |>
@@ -45,7 +45,7 @@ cf_bk <- geo_amenity_sf(
   custom_query = list(extratags = TRUE),
   progressbar = FALSE
 ) |>
-  # Build addresses with street, house number, suburb and postal code.
+  # Build addresses from the street, house number, postal code and suburb.
   unite(
     "addr",
     address.road,

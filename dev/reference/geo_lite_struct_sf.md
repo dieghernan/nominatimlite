@@ -4,7 +4,8 @@ Searches for addresses already split into components and returns
 matching results as an
 [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object. Use
 [`geo_lite_struct()`](https://dieghernan.github.io/nominatimlite/dev/reference/geo_lite_struct.md)
-to return a [tibble](https://tibble.tidyverse.org/reference/tibble.html)
+to return a
+[tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
 instead.
 
 This function performs the **structured address search** described in
@@ -105,14 +106,14 @@ geo_lite_struct_sf(
 ## Value
 
 An [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object with
-the results that match the query.
+one row per match. If a query returns no matches or the download fails,
+its row contains a `POINT EMPTY` geometry.
 
 ## Details
 
 A structured address search accepts an address already split into
-components. Each argument represents an address field. All components
-are optional, so provide only those relevant to the address you want to
-find.
+components. Supply one address per call. Only the first value of each
+component is used. Provide at least one component to run a search.
 
 See <https://nominatim.org/release-docs/latest/api/Search/> for
 additional parameters to pass to `custom_query`.
@@ -127,8 +128,7 @@ feature. Administrative areas and major buildings are returned as
 polygons, rivers and roads are returned as lines and amenities may still
 be returned as points.
 
-This function is vectorized, allowing multiple addresses to be searched.
-With `points_only = FALSE`, multiple geometry types may be returned.
+With `points_only = FALSE`, results may include several geometry types.
 
 ## See also
 

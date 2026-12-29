@@ -110,7 +110,7 @@
 <p><strong>Nominatim</strong> searches <a href="https://www.openstreetmap.org/" class="external-link"><strong>OpenStreetMap</strong></a> data by name and address (<a href="https://wiki.openstreetmap.org/wiki/Geocoding" title="Geocoding" class="external-link">geocoding</a>) and reverse geocodes geographic coordinates.</p>
 </section><section class="level2"><h2 id="why-nominatimlite">Why nominatimlite?<a class="anchor" aria-label="anchor" href="#why-nominatimlite"></a>
 </h2>
-<p><strong>nominatimlite</strong> accesses the <strong>Nominatim API</strong> without requiring the <strong>curl</strong> package. This makes the package useful in environments where <strong>curl</strong> is not available. API requests use base <strong>R</strong> functions instead.</p>
+<p><strong>nominatimlite</strong> uses base <strong>R</strong> functions to access the <strong>Nominatim API</strong> without requiring the <strong>curl</strong> package.</p>
 </section><section class="level2"><h2 id="recommended-packages">Recommended packages<a class="anchor" aria-label="anchor" href="#recommended-packages"></a>
 </h2>
 <p>Related packages provide broader interfaces to geocoding services and <strong>OpenStreetMap</strong> data:</p>
@@ -192,7 +192,7 @@ Figure 2: Statue of Liberty.
 <span>  long <span class="op">=</span> <span class="st">"longitude"</span>,</span>
 <span>  progressbar <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>By default, <code><a href="../reference/geo_lite.html">geo_lite()</a></code> returns the query, latitude, longitude and address columns. Set <code>full_results = TRUE</code> to return all available fields from the <strong>Nominatim API</strong>.</p>
+<p>By default, <code><a href="../reference/geo_lite.html">geo_lite()</a></code> returns the columns <code>query</code>, <code>lat</code>, <code>lon</code> and <code>address</code>. This example renames <code>lat</code> and <code>lon</code> to <code>latitude</code> and <code>longitude</code>. Set <code>full_results = TRUE</code> to return all available fields from the <strong>Nominatim API</strong>.</p>
 <div id="tbl-geo" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><div aria-describedby="tbl-geo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table">
@@ -248,7 +248,7 @@ Table 1: Geocoded addresses.
 <colgroup>
 <col style="width: 87%">
 <col style="width: 5%">
-<col style="width: 7%">
+<col style="width: 6%">
 </colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">address_found</th>
@@ -267,9 +267,9 @@ Table 1: Geocoded addresses.
 <td style="text-align: right;">-122.40279</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Convene, 233, South Wacker Drive, Financial District, Loop, Chicago, South Chicago Township, Cook County, Illinois, 60606, United States</td>
-<td style="text-align: right;">41.87857</td>
-<td style="text-align: right;">-87.63589</td>
+<td style="text-align: left;">The Metropolitan, 233, South Wacker Drive, Financial District, Loop, Chicago, South Chicago Township, Cook County, Illinois, 60606, United States</td>
+<td style="text-align: right;">41.87883</td>
+<td style="text-align: right;">-87.63607</td>
 </tr>
 </tbody>
 </table>
@@ -278,7 +278,7 @@ Table 1: Geocoded addresses.
 Table 2: Reverse-geocoded addresses.
 </figcaption></figure>
 </div>
-<p>See the <a href="https://nominatim.org/release-docs/latest/api/Search/" class="external-link"><strong>Nominatim search API</strong> documentation</a> for additional parameters to pass to <code>custom_query</code>.</p>
+<p>For additional <code>custom_query</code> parameters, see the <strong>Nominatim</strong> <a href="https://nominatim.org/release-docs/latest/api/Search/" class="external-link">Search API</a> documentation for <code><a href="../reference/geo_lite.html">geo_lite()</a></code> and the <a href="https://nominatim.org/release-docs/latest/api/Reverse/" class="external-link">Reverse API</a> documentation for <code><a href="../reference/reverse_geo_lite.html">reverse_geo_lite()</a></code>.</p>
 </section></section><section class="level2 unnumbered"><h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">

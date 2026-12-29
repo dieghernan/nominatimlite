@@ -2,7 +2,7 @@
 
 Searches for addresses supplied as a character vector and returns
 matching results as a
-[tibble](https://tibble.tidyverse.org/reference/tibble.html). Use
+[tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html). Use
 [`geo_lite_sf()`](https://dieghernan.github.io/nominatimlite/dev/reference/geo_lite_sf.md)
 to return an [`sf`](https://r-spatial.github.io/sf/reference/sf.html)
 object instead.
@@ -83,8 +83,9 @@ geo_lite(
 
 ## Value
 
-A [`tibble`](https://tibble.tidyverse.org/reference/tibble.html) with
-the results that match the query.
+A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
+with one row per match. If a query returns no matches or the download
+fails, its row contains `NA` coordinates.
 
 ## Details
 
@@ -145,13 +146,13 @@ geo_lite(c("Madrid", "Barcelona"),
 #> # A tibble: 2 × 25
 #>   query       lat   lon address  place_id licence osm_type osm_id category type 
 #>   <chr>     <dbl> <dbl> <chr>       <int> <chr>   <chr>     <int> <chr>    <chr>
-#> 1 Madrid     41.9 -93.8 Madrid,…   3.73e8 Data ©… relation 1.29e5 boundary admi…
+#> 1 Madrid     41.9 -93.8 Madrid,…   3.74e8 Data ©… relation 1.29e5 boundary admi…
 #> 2 Barcelona  42.3 -79.6 Barcelo…   3.51e8 Data ©… node     1.58e8 place    haml…
 #> # ℹ 15 more variables: place_rank <int>, importance <dbl>, addresstype <chr>,
 #> #   name <chr>, display_name <chr>, address.town <chr>,
 #> #   address.municipality <chr>, address.county <chr>, address.state <chr>,
-#> #   `address.ISO3166-2-lvl4` <chr>, address.country <chr>,
-#> #   address.country_code <chr>, boundingbox <list>, address.hamlet <chr>,
-#> #   address.postcode <chr>
+#> #   `address.ISO3166-2-lvl4` <chr>, address.postcode <chr>,
+#> #   address.country <chr>, address.country_code <chr>, boundingbox <list>,
+#> #   address.hamlet <chr>
 # }
 ```

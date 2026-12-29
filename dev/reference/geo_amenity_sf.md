@@ -6,7 +6,8 @@ within a bounding box of the form `(xmin, ymin, xmax, ymax)`. Results
 are returned as an
 [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object. Use
 [`geo_amenity()`](https://dieghernan.github.io/nominatimlite/dev/reference/geo_amenity.md)
-to return a [tibble](https://tibble.tidyverse.org/reference/tibble.html)
+to return a
+[tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
 instead.
 
 ## Usage
@@ -82,9 +83,9 @@ geo_amenity_sf(
 
 - strict:
 
-  A logical value indicating whether to keep only results inside `bbox`.
-  If `FALSE` (the default), Nominatim may return results outside the
-  bounding box.
+  A logical value. Both settings restrict the API search to `bbox`. If
+  `TRUE`, an additional local filter keeps only results whose geometries
+  intersect `bbox`.
 
 - points_only:
 
@@ -95,7 +96,8 @@ geo_amenity_sf(
 ## Value
 
 An [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object with
-the results that match the query.
+one row per match. With `strict = FALSE`, a query with no matches or a
+failed download produces a row with a `POINT EMPTY` geometry.
 
 ## Details
 
@@ -119,8 +121,7 @@ feature. Administrative areas and major buildings are returned as
 polygons, rivers and roads are returned as lines and amenities may still
 be returned as points.
 
-This function is vectorized, allowing multiple addresses to be searched.
-With `points_only = FALSE`, multiple geometry types may be returned.
+With `points_only = FALSE`, results may include several geometry types.
 
 ## See also
 

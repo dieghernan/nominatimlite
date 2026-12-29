@@ -19,8 +19,10 @@ nominatim_check_access(
 
 ## Value
 
-A single logical value: `TRUE` if the API is available and `FALSE`
-otherwise.
+A single logical value. Returns `TRUE` if the server reports success and
+`FALSE` if the check fails or is skipped. The check is skipped when
+`NOT_CRAN` is unset in a noninteractive session or set to a value that
+does not evaluate to `TRUE`.
 
 ## See also
 

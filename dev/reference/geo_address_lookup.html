@@ -60,7 +60,7 @@ sf object instead."><meta property="og:image" content="https://dieghernan.github
     <div class="ref-description section level2">
     <p>Looks up addresses and other details for one or more OpenStreetMap (OSM)
 objects, such as nodes, ways or relations. Results are returned as a
-<a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a>. Use <code><a href="geo_address_lookup_sf.html">geo_address_lookup_sf()</a></code> to return an
+<a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a>. Use <code><a href="geo_address_lookup_sf.html">geo_address_lookup_sf()</a></code> to return an
 <code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> object instead.</p>
     </div>
 
@@ -133,7 +133,9 @@ Nominatim server. Defaults to
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></code> with the results that match the query.</p>
+    <p>A <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> containing only matched IDs. If no IDs match
+or the download fails, each requested ID has a row with
+<code>NA</code> coordinates.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

@@ -63,7 +63,7 @@ perform a free-form search, use geo_lite()."><meta property="og:image" content="
 
     <div class="ref-description section level2">
     <p>Searches for addresses already split into components and returns matching
-results as a <a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a>. Use <code><a href="geo_lite_struct_sf.html">geo_lite_struct_sf()</a></code> to return
+results as a <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a>. Use <code><a href="geo_lite_struct_sf.html">geo_lite_struct_sf()</a></code> to return
 an <code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> object instead.</p>
 <p>This function performs the <strong>structured address search</strong> described in the
 <a href="https://nominatim.org/release-docs/latest/api/Search/" class="external-link">API endpoint</a>. To
@@ -168,13 +168,14 @@ Nominatim server. Defaults to
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></code> with the results that match the query.</p>
+    <p>A <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> with one row per match. If a query returns no
+matches or the download fails, its row contains <code>NA</code> coordinates.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>A structured address search accepts an address already split into components.
-Each argument represents an address field. All components are optional, so
-provide only those relevant to the address you want to find.</p>
+Supply one address per call. Only the first value of each component is used.
+Provide at least one component to run a search.</p>
 <p>See <a href="https://nominatim.org/release-docs/latest/api/Search/" class="external-link">https://nominatim.org/release-docs/latest/api/Search/</a> for additional
 parameters to pass to <code>custom_query</code>.</p>
     </div>

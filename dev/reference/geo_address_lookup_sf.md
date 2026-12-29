@@ -4,7 +4,8 @@ Looks up addresses and other details for one or more OpenStreetMap (OSM)
 objects, such as nodes, ways or relations. Results are returned as an
 [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object. Use
 [`geo_address_lookup()`](https://dieghernan.github.io/nominatimlite/dev/reference/geo_address_lookup.md)
-to return a [tibble](https://tibble.tidyverse.org/reference/tibble.html)
+to return a
+[tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
 instead.
 
 ## Usage
@@ -68,8 +69,9 @@ geo_address_lookup_sf(
 
 ## Value
 
-An [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object with
-the results that match the query.
+An [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object
+containing only matched IDs. If no IDs match or the download fails, each
+requested ID has a row with a `POINT EMPTY` geometry.
 
 ## Details
 
@@ -86,8 +88,7 @@ feature. Administrative areas and major buildings are returned as
 polygons, rivers and roads are returned as lines and amenities may still
 be returned as points.
 
-This function is vectorized, allowing multiple addresses to be searched.
-With `points_only = FALSE`, multiple geometry types may be returned.
+With `points_only = FALSE`, results may include several geometry types.
 
 ## See also
 
@@ -136,12 +137,12 @@ several
 #> Simple feature collection with 2 features and 2 fields
 #> Geometry type: POINT
 #> Dimension:     XY
-#> Bounding box:  xmin: -2.232455 ymin: 52.51739 xmax: 13.39513 ymax: 53.44246
+#> Bounding box:  xmin: -2.232455 ymin: 52.51076 xmax: 13.39893 ymax: 53.44246
 #> Geodetic CRS:  WGS 84
 #> # A tibble: 2 × 3
 #>   query      address                                               geometry
 #> * <chr>      <chr>                                              <POINT [°]>
 #> 1 R146656    Manchester, Greater Manchester, England,… (-2.232455 53.44246)
-#> 2 N240109189 Berlin, Deutschland                        (13.39513 52.51739)
+#> 2 N240109189 Berlin, Deutschland                        (13.39893 52.51076)
 # }
 ```

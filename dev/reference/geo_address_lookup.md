@@ -2,7 +2,7 @@
 
 Looks up addresses and other details for one or more OpenStreetMap (OSM)
 objects, such as nodes, ways or relations. Results are returned as a
-[tibble](https://tibble.tidyverse.org/reference/tibble.html). Use
+[tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html). Use
 [`geo_address_lookup_sf()`](https://dieghernan.github.io/nominatimlite/dev/reference/geo_address_lookup_sf.md)
 to return an [`sf`](https://r-spatial.github.io/sf/reference/sf.html)
 object instead.
@@ -73,8 +73,9 @@ geo_address_lookup(
 
 ## Value
 
-A [`tibble`](https://tibble.tidyverse.org/reference/tibble.html) with
-the results that match the query.
+A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
+containing only matched IDs. If no IDs match or the download fails, each
+requested ID has a row with `NA` coordinates.
 
 ## Details
 

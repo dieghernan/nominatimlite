@@ -4,8 +4,8 @@ A dataset of amenity values available on OpenStreetMap.
 
 ## Format
 
-A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with 140
-rows and three columns:
+A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
+with 140 rows and three columns:
 
 - category:
 

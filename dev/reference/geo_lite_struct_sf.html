@@ -64,7 +64,7 @@ perform a free-form search, use geo_lite_sf()."><meta property="og:image" conten
     <div class="ref-description section level2">
     <p>Searches for addresses already split into components and returns matching
 results as an <code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> object. Use <code><a href="geo_lite_struct.html">geo_lite_struct()</a></code> to return a
-<a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a> instead.</p>
+<a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> instead.</p>
 <p>This function performs the <strong>structured address search</strong> described in the
 <a href="https://nominatim.org/release-docs/latest/api/Search/" class="external-link">API endpoint</a>. To
 perform a free-form search, use <code><a href="geo_lite_sf.html">geo_lite_sf()</a></code>.</p>
@@ -163,13 +163,14 @@ geometries. If <code>FALSE</code>, the API may return other geometry types. See
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An <code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> object with the results that match the query.</p>
+    <p>An <code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> object with one row per match. If a query returns no
+matches or the download fails, its row contains a <code>POINT EMPTY</code> geometry.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>A structured address search accepts an address already split into components.
-Each argument represents an address field. All components are optional, so
-provide only those relevant to the address you want to find.</p>
+Supply one address per call. Only the first value of each component is used.
+Provide at least one component to run a search.</p>
 <p>See <a href="https://nominatim.org/release-docs/latest/api/Search/" class="external-link">https://nominatim.org/release-docs/latest/api/Search/</a> for additional
 parameters to pass to <code>custom_query</code>.</p>
     </div>
@@ -184,8 +185,7 @@ All Nominatim results have at least a point geometry.</p>
 feature. Administrative areas and major buildings are returned as polygons,
 rivers and roads are returned as lines and amenities may still be returned
 as points.</p>
-<p>This function is vectorized, allowing multiple addresses to be searched.
-With <code>points_only = FALSE</code>, multiple geometry types may be returned.</p>
+<p>With <code>points_only = FALSE</code>, results may include several geometry types.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

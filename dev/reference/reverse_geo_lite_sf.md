@@ -2,10 +2,10 @@
 
 Reverse geocodes latitude and longitude coordinates and returns matching
 results as an [`sf`](https://r-spatial.github.io/sf/reference/sf.html)
-object. Latitude values must be in \\\left\[-90, 90 \right\]\\ and
-longitude values in \\\left\[-180, 180 \right\]\\. Use
+object. Use
 [`reverse_geo_lite()`](https://dieghernan.github.io/nominatimlite/dev/reference/reverse_geo_lite.md)
-to return a [tibble](https://tibble.tidyverse.org/reference/tibble.html)
+to return a
+[tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
 instead.
 
 ## Usage
@@ -50,8 +50,9 @@ reverse_geo_lite_sf(
 
 - return_coords:
 
-  A logical value indicating whether to return the input coordinates
-  with the results.
+  A logical value indicating whether to include the coordinates used for
+  the query. With `full_results = TRUE`, these coordinates are always
+  included.
 
 - verbose:
 
@@ -82,9 +83,15 @@ reverse_geo_lite_sf(
 ## Value
 
 An [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object with
-the results that match the query.
+one row per coordinate pair. If no match is found or the download fails,
+the row contains the query coordinates, an `NA` address and a
+`POINT EMPTY` geometry.
 
 ## Details
+
+Supply numeric vectors of equal length without missing values. Latitude
+values outside `[-90, 90]` and longitude values outside `[-180, 180]`
+are clamped to the nearest boundary before the query is sent.
 
 See <https://nominatim.org/release-docs/latest/api/Reverse/> for
 additional parameters to pass to `custom_query`.
@@ -116,8 +123,7 @@ feature. Administrative areas and major buildings are returned as
 polygons, rivers and roads are returned as lines and amenities may still
 be returned as points.
 
-This function is vectorized, allowing multiple addresses to be searched.
-With `points_only = FALSE`, multiple geometry types may be returned.
+With `points_only = FALSE`, results may include several geometry types.
 
 ## See also
 

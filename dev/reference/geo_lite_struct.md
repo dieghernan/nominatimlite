@@ -2,7 +2,7 @@
 
 Searches for addresses already split into components and returns
 matching results as a
-[tibble](https://tibble.tidyverse.org/reference/tibble.html). Use
+[tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html). Use
 [`geo_lite_struct_sf()`](https://dieghernan.github.io/nominatimlite/dev/reference/geo_lite_struct_sf.md)
 to return an [`sf`](https://r-spatial.github.io/sf/reference/sf.html)
 object instead.
@@ -109,15 +109,15 @@ geo_lite_struct(
 
 ## Value
 
-A [`tibble`](https://tibble.tidyverse.org/reference/tibble.html) with
-the results that match the query.
+A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
+with one row per match. If a query returns no matches or the download
+fails, its row contains `NA` coordinates.
 
 ## Details
 
 A structured address search accepts an address already split into
-components. Each argument represents an address field. All components
-are optional, so provide only those relevant to the address you want to
-find.
+components. Supply one address per call. Only the first value of each
+component is used. Provide at least one component to run a search.
 
 See <https://nominatim.org/release-docs/latest/api/Search/> for
 additional parameters to pass to `custom_query`.

@@ -61,7 +61,7 @@ tibble instead."><meta property="og:image" content="https://dieghernan.github.io
     <p>Looks up OpenStreetMap <a href="osm_amenities.html">amenities</a> within a bounding box of
 the form <code>(xmin, ymin, xmax, ymax)</code>. Results are returned as an
 <code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> object. Use <code><a href="geo_amenity.html">geo_amenity()</a></code> to return a
-<a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a> instead.</p>
+<a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> instead.</p>
     </div>
 
     <div class="section level2">
@@ -135,9 +135,9 @@ bar when processing multiple queries.</p></dd>
 
 
 <dt id="arg-strict">strict<a class="anchor" aria-label="anchor" href="#arg-strict"></a></dt>
-<dd><p>A logical value indicating whether to keep only results inside
-<code>bbox</code>. If <code>FALSE</code> (the default), Nominatim may return results outside the
-bounding box.</p></dd>
+<dd><p>A logical value. Both settings restrict the API search to
+<code>bbox</code>. If <code>TRUE</code>, an additional local filter keeps only results whose
+geometries intersect <code>bbox</code>.</p></dd>
 
 
 <dt id="arg-points-only">points_only<a class="anchor" aria-label="anchor" href="#arg-points-only"></a></dt>
@@ -148,7 +148,9 @@ geometries. If <code>FALSE</code>, the API may return other geometry types. See
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An <code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> object with the results that match the query.</p>
+    <p>An <code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> object with one row per match. With <code>strict = FALSE</code>,
+a query with no matches or a failed download produces a row with
+a <code>POINT EMPTY</code> geometry.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -170,8 +172,7 @@ All Nominatim results have at least a point geometry.</p>
 feature. Administrative areas and major buildings are returned as polygons,
 rivers and roads are returned as lines and amenities may still be returned
 as points.</p>
-<p>This function is vectorized, allowing multiple addresses to be searched.
-With <code>points_only = FALSE</code>, multiple geometry types may be returned.</p>
+<p>With <code>points_only = FALSE</code>, results may include several geometry types.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

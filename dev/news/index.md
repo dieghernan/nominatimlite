@@ -24,8 +24,8 @@ CRAN release: 2026-08-25
 CRAN release: 2026-06-03
 
 - The minimum required version of **R** is now 4.1.0.
-- Documentation terminology and style are now consistent across
-  **roxygen2**, README and vignettes, with AI assistance.
+- With AI assistance, we standardized terminology and style across
+  **roxygen2** documentation, the README and the vignettes.
 - Internal code has been refactored with AI assistance to reduce
   duplication in URL construction, progress reporting, coordinate
   validation and output preparation without changing the public API.

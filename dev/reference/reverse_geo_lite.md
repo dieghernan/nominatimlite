@@ -2,9 +2,7 @@
 
 Reverse geocodes latitude and longitude coordinates and returns matching
 results as a
-[tibble](https://tibble.tidyverse.org/reference/tibble.html). Latitude
-values must be in \\\left\[-90, 90 \right\]\\ and longitudes in
-\\\left\[-180, 180 \right\]\\. Use
+[tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html). Use
 [`reverse_geo_lite_sf()`](https://dieghernan.github.io/nominatimlite/dev/reference/reverse_geo_lite_sf.md)
 to return an [`sf`](https://r-spatial.github.io/sf/reference/sf.html)
 object instead.
@@ -50,8 +48,9 @@ reverse_geo_lite(
 
 - return_coords:
 
-  A logical value indicating whether to return the input coordinates
-  with the results.
+  A logical value indicating whether to include the coordinates of the
+  matched OSM object. With `full_results = TRUE`, these coordinates are
+  always included.
 
 - verbose:
 
@@ -75,10 +74,15 @@ reverse_geo_lite(
 
 ## Value
 
-A [`tibble`](https://tibble.tidyverse.org/reference/tibble.html) with
-the results that match the query.
+A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
+with one row per coordinate pair. If no match is found or the download
+fails, the row contains the query coordinates and an `NA` address.
 
 ## Details
+
+Supply numeric vectors of equal length without missing values. Latitude
+values outside `[-90, 90]` and longitude values outside `[-180, 180]`
+are clamped to the nearest boundary before the query is sent.
 
 See <https://nominatim.org/release-docs/latest/api/Reverse/> for
 additional parameters to pass to `custom_query`.
@@ -149,60 +153,54 @@ sev <- reverse_geo_lite(
 
 dplyr::glimpse(sev)
 #> Rows: 2
-#> Columns: 54
-#> $ address                                  <chr> "United States", "United King…
-#> $ lat                                      <dbl> 39.78373, 54.70235
-#> $ lon                                      <dbl> -100.445882, -3.276575
-#> $ place_id                                 <int> 51484763, 274782588
-#> $ licence                                  <chr> "Data © OpenStreetMap contrib…
-#> $ osm_type                                 <chr> "relation", "relation"
-#> $ osm_id                                   <int> 148838, 62149
-#> $ category                                 <chr> "boundary", "boundary"
-#> $ type                                     <chr> "administrative", "administra…
-#> $ place_rank                               <int> 4, 4
-#> $ importance                               <dbl> 1.0000000, 0.9388534
-#> $ addresstype                              <chr> "country", "country"
-#> $ name                                     <chr> "United States", "United King…
-#> $ display_name                             <chr> "United States", "United King…
-#> $ address.country                          <chr> "United States", "United King…
-#> $ address.country_code                     <chr> "us", "gb"
-#> $ extratags.flag                           <chr> "https://upload.wikimedia.org…
-#> $ extratags.sqkm                           <chr> "9826675", "243610"
-#> $ extratags.website                        <chr> "https://america.gov/", NA
-#> $ extratags.wikidata                       <chr> "Q30", "Q145"
-#> $ extratags.wikipedia                      <chr> "en:United States", "en:Unite…
-#> $ extratags.check_date                     <chr> "2024-10-17", NA
-#> $ extratags.population                     <chr> "331449281", "69483939"
-#> $ extratags.border_type                    <chr> "national", NA
-#> $ extratags.capital_city                   <chr> "Washington DC", NA
-#> $ extratags.driving_side                   <chr> "right", "left"
-#> $ extratags.linked_place                   <chr> "country", "country"
-#> $ `extratags.flag:wikidata`                <chr> "Q42537", NA
-#> $ `extratags.contact:website`              <chr> "https://america.gov/", NA
-#> $ `extratags.population:date`              <chr> "2020", "2025"
-#> $ `extratags.ISO3166-1:alpha2`             <chr> "US", "GB"
-#> $ `extratags.ISO3166-1:alpha3`             <chr> "USA", "GBR"
-#> $ extratags.default_language               <chr> "en", "en"
-#> $ `extratags.ISO3166-1:numeric`            <chr> "840", "826"
-#> $ `extratags.alt_short_name:en`            <chr> "US;USA", NA
-#> $ `extratags.alt_short_name:es`            <chr> "EUA", NA
-#> $ `extratags.alt_short_name:pl`            <chr> "St. Zj.", NA
-#> $ extratags.country_code_fips              <chr> "US", NA
-#> $ `extratags.old_short_name:ru`            <chr> "САСШ", NA
-#> $ extratags.wikimedia_commons              <chr> "Category:United States", "Ca…
-#> $ extratags.short_official_name            <chr> "U.S.A.", NA
-#> $ `extratags.alt_official_name:en`         <chr> "The United States of America…
-#> $ `extratags.not:official_name:vi`         <chr> "Hợp chủng quốc Hoa Kỳ;Hợp ch…
-#> $ `extratags.short_official_name:en`       <chr> "U.S.A.", NA
-#> $ extratags.country_code_iso3166_1_alpha_2 <chr> "US", NA
-#> $ extratags.admin_level                    <chr> "2", "2"
-#> $ boundingbox                              <list> <-14.76084, 71.58895, -180.00…
-#> $ `extratags.ref:gss`                      <chr> NA, "K02000001"
-#> $ extratags.currency                       <chr> NA, "GBP"
-#> $ extratags.timezone                       <chr> NA, "Europe/London"
-#> $ extratags.native_name                    <chr> NA, "United Kingdom of Great …
-#> $ `extratags.native_name:da`               <chr> NA, "Det Forenede Kongerige S…
-#> $ `extratags.native_name:es`               <chr> NA, "Reino Unido de Gran Bret…
-#> $ `extratags.native_name:vi`               <chr> NA, "Vương quốc Liên hiệp Anh…
+#> Columns: 48
+#> $ address                            <chr> "United States", "United Kingdom"
+#> $ lat                                <dbl> 39.78373, 54.70235
+#> $ lon                                <dbl> -100.445882, -3.276575
+#> $ place_id                           <int> 52489199, 274782588
+#> $ licence                            <chr> "Data © OpenStreetMap contributors,…
+#> $ osm_type                           <chr> "relation", "relation"
+#> $ osm_id                             <int> 148838, 62149
+#> $ category                           <chr> "boundary", "boundary"
+#> $ type                               <chr> "administrative", "administrative"
+#> $ place_rank                         <int> 4, 4
+#> $ importance                         <dbl> 1.0000000, 0.9388534
+#> $ addresstype                        <chr> "country", "country"
+#> $ name                               <chr> "United States", "United Kingdom"
+#> $ display_name                       <chr> "United States", "United Kingdom"
+#> $ address.country                    <chr> "United States", "United Kingdom"
+#> $ address.country_code               <chr> "us", "gb"
+#> $ extratags.flag                     <chr> "https://upload.wikimedia.org/wikip…
+#> $ extratags.wikidata                 <chr> "Q30", "Q145"
+#> $ extratags.wikipedia                <chr> "en:United States", "en:United King…
+#> $ extratags.population               <chr> "331449281", "69483939"
+#> $ extratags.border_type              <chr> "national", NA
+#> $ extratags.driving_side             <chr> "right", "left"
+#> $ `extratags.flag:wikidata`          <chr> "Q42537", NA
+#> $ `extratags.population:date`        <chr> "2020", "2025"
+#> $ `extratags.ISO3166-1:alpha2`       <chr> "US", "GB"
+#> $ `extratags.ISO3166-1:alpha3`       <chr> "USA", "GBR"
+#> $ extratags.default_language         <chr> "en", "en"
+#> $ `extratags.ISO3166-1:numeric`      <chr> "840", "826"
+#> $ `extratags.alt_short_name:en`      <chr> "US;USA", NA
+#> $ `extratags.alt_short_name:es`      <chr> "EUA", NA
+#> $ `extratags.alt_short_name:pl`      <chr> "St. Zj.", NA
+#> $ `extratags.old_short_name:ru`      <chr> "САСШ", NA
+#> $ extratags.wikimedia_commons        <chr> "Category:United States", "Category…
+#> $ extratags.short_official_name      <chr> "U.S.A.", NA
+#> $ `extratags.alt_official_name:en`   <chr> "The United States of America", NA
+#> $ `extratags.not:official_name:vi`   <chr> "Hợp chủng quốc Hoa Kỳ;Hợp chúng qu…
+#> $ `extratags.short_official_name:en` <chr> "U.S.A.", NA
+#> $ extratags.admin_level              <chr> "2", "2"
+#> $ boundingbox                        <list> <-14.76084, 71.58895, -180.00000, 1…
+#> $ extratags.sqkm                     <chr> NA, "243610"
+#> $ `extratags.ref:gss`                <chr> NA, "K02000001"
+#> $ extratags.currency                 <chr> NA, "GBP"
+#> $ extratags.timezone                 <chr> NA, "Europe/London"
+#> $ extratags.native_name              <chr> NA, "United Kingdom of Great Britai…
+#> $ extratags.linked_place             <chr> NA, "country"
+#> $ `extratags.native_name:da`         <chr> NA, "Det Forenede Kongerige Storbri…
+#> $ `extratags.native_name:es`         <chr> NA, "Reino Unido de Gran Bretaña e …
+#> $ `extratags.native_name:vi`         <chr> NA, "Vương quốc Liên hiệp Anh và Bắ…
 # }
 ```
