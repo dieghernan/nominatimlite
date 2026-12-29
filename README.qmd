@@ -57,9 +57,8 @@ reverse geocodes geographic coordinates.
 
 ## Why nominatimlite?
 
-**nominatimlite** accesses the **Nominatim API** without requiring the
-**curl** package. This makes the package useful in environments where
-**curl** is not available. API requests use base **R** functions instead.
+**nominatimlite** uses base **R** functions to access the **Nominatim API**
+without requiring the **curl** package.
 
 ## Installation
 
@@ -143,7 +142,7 @@ ggplot(sol_poly) +
 
 ```{r}
 #| label: line-object
-#| fig-cap: Different features named Ohio returned by **nominatimlite**.
+#| fig-cap: Dayton (point), the state of Ohio (polygon) and the Ohio River (line).
 # Default, returned as a point.
 dayton <- geo_lite_sf("Dayton, OH")
 # A US state, returned as a polygon.
@@ -182,9 +181,9 @@ lat_longs <- geo_lite(
 )
 ```
 
-By default, `geo_lite()` returns the query, latitude, longitude and address
-columns. Set `full_results = TRUE` to return all available fields from the
-**Nominatim API**.
+By default, `geo_lite()` returns the columns `query`, `lat`, `lon` and `address`.
+This example renames `lat` and `lon` to `latitude` and `longitude`. Set
+`full_results = TRUE` to return all available fields from the **Nominatim API**.
 
 ```{r}
 #| echo: false
@@ -214,9 +213,11 @@ knitr::kable(reverse)
 cat("<p class=\"caption\">Table 2: Reverse-geocoded addresses.</p>")
 ```
 
-See the [**Nominatim search API**
-documentation](https://nominatim.org/release-docs/latest/api/Search/) for
-additional parameters to pass to `custom_query`.
+For additional `custom_query` parameters, see the **Nominatim**
+[Search API](https://nominatim.org/release-docs/latest/api/Search/)
+documentation for `geo_lite()` and the
+[Reverse API](https://nominatim.org/release-docs/latest/api/Reverse/)
+documentation for `reverse_geo_lite()`.
 
 ## Recommended packages
 

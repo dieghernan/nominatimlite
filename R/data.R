@@ -4,7 +4,7 @@
 #' A dataset of amenity values available on OpenStreetMap.
 #'
 #' @format
-#' A [tibble][dplyr::tibble] with
+#' A [tibble][tibble::tbl_df] with
 #' `r prettyNum(nrow(nominatimlite::osm_amenities), big.mark = ",")` rows and
 #' three columns:
 #' \describe{

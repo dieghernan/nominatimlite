@@ -44,9 +44,8 @@ reverse geocodes geographic coordinates.
 
 ## Why nominatimlite?
 
-**nominatimlite** accesses the **Nominatim API** without requiring the
-**curl** package. This makes the package useful in environments where
-**curl** is not available. API requests use base **R** functions instead.
+**nominatimlite** uses base **R** functions to access the **Nominatim API**
+without requiring the **curl** package.
 
 ## Recommended packages
 
@@ -144,9 +143,9 @@ lat_longs <- geo_lite(
 )
 ```
 
-By default, `geo_lite()` returns the query, latitude, longitude and address
-columns. Set `full_results = TRUE` to return all available fields from the
-**Nominatim API**.
+By default, `geo_lite()` returns the columns `query`, `lat`, `lon` and `address`.
+This example renames `lat` and `lon` to `latitude` and `longitude`. Set
+`full_results = TRUE` to return all available fields from the **Nominatim API**.
 
 ::: {#tbl-geo}
 ```{r}
@@ -180,8 +179,10 @@ knitr::kable(reverse)
 Reverse-geocoded addresses.
 :::
 
-See the [**Nominatim search API**
-documentation](https://nominatim.org/release-docs/latest/api/Search/) for
-additional parameters to pass to `custom_query`.
+For additional `custom_query` parameters, see the **Nominatim**
+[Search API](https://nominatim.org/release-docs/latest/api/Search/)
+documentation for `geo_lite()` and the
+[Reverse API](https://nominatim.org/release-docs/latest/api/Reverse/)
+documentation for `reverse_geo_lite()`.
 
 ## References

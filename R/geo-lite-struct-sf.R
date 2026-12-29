@@ -3,7 +3,7 @@
 #' @description
 #' Searches for addresses already split into components and returns matching
 #' results as an [`sf`][sf::st_sf] object. Use [geo_lite_struct()] to return a
-#' [tibble][dplyr::tibble] instead.
+#' [tibble][tibble::tbl_df] instead.
 #'
 #' This function performs the **structured address search** described in the
 #' [API endpoint](https://nominatim.org/release-docs/latest/api/Search/). To

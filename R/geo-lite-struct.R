@@ -2,7 +2,7 @@
 #'
 #' @description
 #' Searches for addresses already split into components and returns matching
-#' results as a [tibble][dplyr::tibble]. Use [geo_lite_struct_sf()] to return
+#' results as a [tibble][tibble::tbl_df]. Use [geo_lite_struct_sf()] to return
 #' an [`sf`][sf::st_sf] object instead.
 #'
 #' This function performs the **structured address search** described in the
@@ -11,8 +11,8 @@
 #'
 #' @details
 #' A structured address search accepts an address already split into components.
-#' Each argument represents an address field. All components are optional, so
-#' provide only those relevant to the address you want to find.
+#' Supply one address per call. Only the first value of each component is used.
+#' Provide at least one component to run a search.
 #'
 #' See <https://nominatim.org/release-docs/latest/api/Search/> for additional
 #' parameters to pass to `custom_query`.

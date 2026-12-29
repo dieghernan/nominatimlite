@@ -6,7 +6,10 @@
 #' @inheritParams geo_lite nominatim_server
 #'
 #' @returns
-#' A single logical value: `TRUE` if the API is available and `FALSE` otherwise.
+#' A single logical value. Returns `TRUE` if the server reports success and
+#' `FALSE` if the check fails or is skipped. The check is skipped when
+#' `NOT_CRAN` is unset in a noninteractive session or set to a value that
+#' does not evaluate to `TRUE`.
 #'
 #' @seealso
 #' [geo_lite()] for submitting search requests and the
@@ -45,8 +48,8 @@ nominatim_check_access <- function(
 #' Query the Nominatim API
 #'
 #' @description
-#' Wraps [utils::download.file()] and retries the request after an error or
-#' warning. Requests are limited to approximately one query per second.
+#' Reuses cached responses and retries a download once if it raises an error.
+#' Requests are limited to approximately one query per second.
 #'
 #' See [Nominatim Usage
 #' Policy](https://operations.osmfoundation.org/policies/nominatim/).
@@ -63,7 +66,7 @@ nominatim_check_access <- function(
 api_call <- function(url, ext = c(".json", ".geojson"), quiet) {
   ext <- match.arg(ext)
 
-  # Hash the destination file.
+  # Derive the cache path from the request URL.
   destfile <- cached_filename(url, ext)
   # Return cached files.
   if (file.exists(destfile)) {
@@ -95,6 +98,13 @@ api_call <- function(url, ext = c(".json", ".geojson"), quiet) {
   !inherits(dwn_res, "try-error")
 }
 
+#' Download a Nominatim response in binary mode
+#'
+#' Suppress warnings and capture errors so the caller can retry the request.
+#'
+#' @inheritParams utils::download.file url destfile quiet
+#' @returns The download status code or a `try-error` object.
+#' @noRd
 download_api_file <- function(url, destfile, quiet) {
   # nocov start
   suppressWarnings(try(
@@ -104,6 +114,12 @@ download_api_file <- function(url, destfile, quiet) {
   # nocov end
 }
 
+#' Pause between API requests
+#'
+#' Wait 1.2 seconds to allow a margin above the one-second interval.
+#'
+#' @returns Invisible `NULL`.
+#' @noRd
 pause_api_call <- function() {
   # nocov start
   Sys.sleep(1.2)
@@ -140,12 +156,14 @@ cached_filename <- function(url, ext = ".json") {
   fname
 }
 
-#' Check whether the current session is running on CRAN
+#' Decide whether to skip the API access check
 #'
 #' Checks the `NOT_CRAN` environment variable and whether the session is
 #' interactive.
 #'
-#' @returns A single logical value.
+#' @returns If `NOT_CRAN` is empty or unset, returns `TRUE` in noninteractive
+#'   sessions and `FALSE` in interactive sessions. Otherwise, returns `FALSE`
+#'   only when `NOT_CRAN` converts to logical `TRUE`.
 #'
 #' @noRd
 on_cran <- function() {

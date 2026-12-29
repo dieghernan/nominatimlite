@@ -58,17 +58,19 @@ bar when processing multiple queries.}
 \item{custom_query}{A named list of additional API parameters, for example
 \code{list(countrycodes = "US")}. See \strong{Details}.}
 
-\item{strict}{A logical value indicating whether to keep only results inside
-\code{bbox}. If \code{FALSE} (the default), Nominatim may return results outside the
-bounding box.}
+\item{strict}{A logical value. Both settings restrict the API search to
+\code{bbox}. If \code{TRUE}, an additional local filter keeps only results whose
+geometries intersect \code{bbox}.}
 }
 \value{
-A \code{\link[dplyr:tibble]{tibble}} with the results that match the query.
+A \link[tibble:tbl_df]{tibble} with one row per match. With \code{strict = FALSE},
+a query with no matches or a failed download produces a row with
+\code{NA} coordinates.
 }
 \description{
 Looks up OpenStreetMap \link[=osm_amenities]{amenities} within a bounding box of
 the form \verb{(xmin, ymin, xmax, ymax)}. Results are returned as a
-\link[dplyr:tibble]{tibble}. Use \code{\link[=geo_amenity_sf]{geo_amenity_sf()}} to return an
+\link[tibble:tbl_df]{tibble}. Use \code{\link[=geo_amenity_sf]{geo_amenity_sf()}} to return an
 \code{\link[sf:st_sf]{sf}} object instead.
 }
 \details{

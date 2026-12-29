@@ -15,7 +15,10 @@ Nominatim server. Defaults to
 \code{"https://nominatim.openstreetmap.org/"}.}
 }
 \value{
-A single logical value: \code{TRUE} if the API is available and \code{FALSE} otherwise.
+A single logical value. Returns \code{TRUE} if the server reports success and
+\code{FALSE} if the check fails or is skipped. The check is skipped when
+\code{NOT_CRAN} is unset in a noninteractive session or set to a value that
+does not evaluate to \code{TRUE}.
 }
 \description{
 Checks whether \R can access a Nominatim API server.

@@ -3,7 +3,7 @@
 #' @description
 #' Looks up OpenStreetMap [amenities][osm_amenities] within a bounding box of
 #' the form `(xmin, ymin, xmax, ymax)`. Results are returned as a
-#' [tibble][dplyr::tibble]. Use [geo_amenity_sf()] to return an
+#' [tibble][tibble::tbl_df]. Use [geo_amenity_sf()] to return an
 #' [`sf`][sf::st_sf] object instead.
 #'
 #' @details
@@ -22,12 +22,15 @@
 #'   **latitude** (`y`) in the form `(xmin, ymin, xmax, ymax)`. See **Details**.
 #' @param amenity A character vector of amenities to look up,
 #'   for example `c("pub", "restaurant")`. See [osm_amenities].
-#' @param strict A logical value indicating whether to keep only results inside
-#'   `bbox`. If `FALSE` (the default), Nominatim may return results outside the
-#'   bounding box.
+#' @param strict A logical value. Both settings restrict the API search to
+#'   `bbox`. If `TRUE`, an additional local filter keeps only results whose
+#'   geometries intersect `bbox`.
 #' @inheritParams geo_lite
 #'
-#' @inherit geo_lite return
+#' @returns
+#' A [tibble][tibble::tbl_df] with one row per match. With `strict = FALSE`,
+#' a query with no matches or a failed download produces a row with
+#' `NA` coordinates.
 #'
 #' @seealso
 #' [bbox_to_poly()] for converting bounding box coordinates to a

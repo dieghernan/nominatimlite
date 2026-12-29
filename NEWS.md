@@ -9,7 +9,7 @@
 # nominatimlite 0.6.0
 
 - The minimum required version of **R** is now 4.1.0.
-- Documentation terminology and style are now consistent across **roxygen2**, README and vignettes, with AI assistance.
+- With AI assistance, we standardized terminology and style across **roxygen2** documentation, the README and the vignettes.
 - Internal code has been refactored with AI assistance to reduce duplication in URL construction, progress reporting, coordinate validation and output preparation without changing the public API.
 - User-facing messages have been clarified with AI assistance, including messages for unreachable API endpoints, capped `limit` values and empty structured address searches.
 

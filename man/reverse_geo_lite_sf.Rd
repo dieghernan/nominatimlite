@@ -32,8 +32,9 @@ in the output. Defaults to \code{"address"}.}
 available fields from the Nominatim API. If \code{FALSE}, only query metadata,
 geometry and requested address columns are returned.}
 
-\item{return_coords}{A logical value indicating whether to return the input
-coordinates with the results.}
+\item{return_coords}{A logical value indicating whether to include the
+coordinates used for the query. With \code{full_results = TRUE}, these
+coordinates are always included.}
 
 \item{verbose}{A logical value indicating whether to display detailed
 messages in the console.}
@@ -53,16 +54,20 @@ geometries. If \code{FALSE}, the API may return other geometry types. See
 \strong{About geometry types}.}
 }
 \value{
-An \code{\link[sf:st_sf]{sf}} object with the results that match the query.
+An \code{\link[sf:st_sf]{sf}} object with one row per coordinate pair. If no match
+is found or the download fails, the row contains the query coordinates,
+an \code{NA} address and a \verb{POINT EMPTY} geometry.
 }
 \description{
 Reverse geocodes latitude and longitude coordinates and returns matching
-results as an \code{\link[sf:st_sf]{sf}} object. Latitude values must be in
-\eqn{\left[-90, 90 \right]} and longitude values in
-\eqn{\left[-180, 180 \right]}. Use \code{\link[=reverse_geo_lite]{reverse_geo_lite()}} to return a
-\link[dplyr:tibble]{tibble} instead.
+results as an \code{\link[sf:st_sf]{sf}} object. Use \code{\link[=reverse_geo_lite]{reverse_geo_lite()}} to return a
+\link[tibble:tbl_df]{tibble} instead.
 }
 \details{
+Supply numeric vectors of equal length without missing values. Latitude
+values outside \verb{[-90, 90]} and longitude values outside \verb{[-180, 180]} are
+clamped to the nearest boundary before the query is sent.
+
 See \url{https://nominatim.org/release-docs/latest/api/Reverse/} for additional
 parameters to pass to \code{custom_query}.
 }
@@ -94,8 +99,7 @@ feature. Administrative areas and major buildings are returned as polygons,
 rivers and roads are returned as lines and amenities may still be returned
 as points.
 
-This function is vectorized, allowing multiple addresses to be searched.
-With \code{points_only = FALSE}, multiple geometry types may be returned.
+With \code{points_only = FALSE}, results may include several geometry types.
 }
 
 \examples{

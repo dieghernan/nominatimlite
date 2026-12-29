@@ -2,12 +2,14 @@
 #'
 #' @description
 #' Reverse geocodes latitude and longitude coordinates and returns matching
-#' results as a [tibble][dplyr::tibble]. Latitude values must be in
-#' \eqn{\left[-90, 90 \right]} and longitudes in
-#' \eqn{\left[-180, 180 \right]}. Use [reverse_geo_lite_sf()] to return an
-#' [`sf`][sf::st_sf] object instead.
+#' results as a [tibble][tibble::tbl_df]. Use [reverse_geo_lite_sf()] to
+#' return an [`sf`][sf::st_sf] object instead.
 #'
 #' @details
+#' Supply numeric vectors of equal length without missing values. Latitude
+#' values outside `[-90, 90]` and longitude values outside `[-180, 180]` are
+#' clamped to the nearest boundary before the query is sent.
+#'
 #' See <https://nominatim.org/release-docs/latest/api/Reverse/> for additional
 #' parameters to pass to `custom_query`.
 #'
@@ -40,13 +42,17 @@
 #'   \eqn{\left[-180, 180 \right]}.
 #' @param address A character string specifying the name of the address column
 #'   in the output. Defaults to `"address"`.
-#' @param return_coords A logical value indicating whether to return the input
-#'   coordinates with the results.
+#' @param return_coords A logical value indicating whether to include the
+#'   coordinates of the matched OSM object. With `full_results = TRUE`, these
+#'   coordinates are always included.
 #' @param custom_query A named list of API-specific parameters, for example
 #'   `list(zoom = 3)`. See **Details**.
 #' @inheritParams geo_lite
 #'
-#' @inherit geo_lite return
+#' @returns
+#' A [tibble][tibble::tbl_df] with one row per coordinate pair. If no match
+#' is found or the download fails, the row contains the query coordinates
+#' and an `NA` address.
 #'
 #' @seealso
 #' [geo_lite()] for geocoding addresses.
@@ -111,7 +117,12 @@ reverse_geo_lite <- function(
   all_res
 }
 
+#' Reverse geocode one coordinate pair
+#'
+#' @param lat_cap Latitude clamped to `[-90, 90]`.
+#' @param long_cap Longitude clamped to `[-180, 180]`.
 #' @inheritParams reverse_geo_lite
+#' @inherit reverse_geo_lite return
 #' @noRd
 reverse_geo_lite_single <- function(
   lat_cap,

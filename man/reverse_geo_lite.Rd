@@ -31,8 +31,9 @@ in the output. Defaults to \code{"address"}.}
 available fields from the Nominatim API. If \code{FALSE}, only query metadata,
 location data and requested address columns are returned.}
 
-\item{return_coords}{A logical value indicating whether to return the input
-coordinates with the results.}
+\item{return_coords}{A logical value indicating whether to include the
+coordinates of the matched OSM object. With \code{full_results = TRUE}, these
+coordinates are always included.}
 
 \item{verbose}{A logical value indicating whether to display detailed
 messages in the console.}
@@ -48,16 +49,20 @@ bar when processing multiple queries.}
 \code{list(zoom = 3)}. See \strong{Details}.}
 }
 \value{
-A \code{\link[dplyr:tibble]{tibble}} with the results that match the query.
+A \link[tibble:tbl_df]{tibble} with one row per coordinate pair. If no match
+is found or the download fails, the row contains the query coordinates
+and an \code{NA} address.
 }
 \description{
 Reverse geocodes latitude and longitude coordinates and returns matching
-results as a \link[dplyr:tibble]{tibble}. Latitude values must be in
-\eqn{\left[-90, 90 \right]} and longitudes in
-\eqn{\left[-180, 180 \right]}. Use \code{\link[=reverse_geo_lite_sf]{reverse_geo_lite_sf()}} to return an
-\code{\link[sf:st_sf]{sf}} object instead.
+results as a \link[tibble:tbl_df]{tibble}. Use \code{\link[=reverse_geo_lite_sf]{reverse_geo_lite_sf()}} to
+return an \code{\link[sf:st_sf]{sf}} object instead.
 }
 \details{
+Supply numeric vectors of equal length without missing values. Latitude
+values outside \verb{[-90, 90]} and longitude values outside \verb{[-180, 180]} are
+clamped to the nearest boundary before the query is sent.
+
 See \url{https://nominatim.org/release-docs/latest/api/Reverse/} for additional
 parameters to pass to \code{custom_query}.
 }

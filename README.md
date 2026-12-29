@@ -41,10 +41,8 @@ and reverse geocodes geographic coordinates.
 
 ## Why nominatimlite?
 
-**nominatimlite** accesses the **Nominatim API** without requiring the
-**curl** package. This makes the package useful in environments where
-**curl** is not available. API requests use base **R** functions
-instead.
+**nominatimlite** uses base **R** functions to access the **Nominatim
+API** without requiring the **curl** package.
 
 ## Installation
 
@@ -144,7 +142,7 @@ ggplot() +
 ```
 
 <img src="man/figures/README-line-object-1.png" style="width:100.0%"
-alt="Different features named Ohio returned by nominatimlite." />
+alt="Dayton (point), the state of Ohio (polygon) and the Ohio River (line)." />
 
 ### Address search and reverse geocoding
 
@@ -171,9 +169,10 @@ lat_longs <- geo_lite(
 )
 ```
 
-By default, `geo_lite()` returns the query, latitude, longitude and
-address columns. Set `full_results = TRUE` to return all available
-fields from the **Nominatim API**.
+By default, `geo_lite()` returns the columns `query`, `lat`, `lon` and
+`address`. This example renames `lat` and `lon` to `latitude` and
+`longitude`. Set `full_results = TRUE` to return all available fields
+from the **Nominatim API**.
 
 | query | latitude | longitude | address |
 |:---|---:|---:|:---|
@@ -204,16 +203,18 @@ reverse <- reverse_geo_lite(
 |:---|---:|---:|
 | White House, 1600, Pennsylvania Avenue Northwest, Ward 2, Washington, District of Columbia, 20500, United States | 38.89764 | -77.03655 |
 | Transamerica Pyramid, 600, Montgomery Street, Financial District, San Francisco, California, 94111, United States | 37.79519 | -122.40279 |
-| Convene, 233, South Wacker Drive, Financial District, Loop, Chicago, South Chicago Township, Cook County, Illinois, 60606, United States | 41.87857 | -87.63589 |
+| The Metropolitan, 233, South Wacker Drive, Financial District, Loop, Chicago, South Chicago Township, Cook County, Illinois, 60606, United States | 41.87883 | -87.63607 |
 
 <p class="caption">
 
 Table 2: Reverse-geocoded addresses.
 </p>
 
-See the [**Nominatim search API**
-documentation](https://nominatim.org/release-docs/latest/api/Search/)
-for additional parameters to pass to `custom_query`.
+For additional `custom_query` parameters, see the **Nominatim** [Search
+API](https://nominatim.org/release-docs/latest/api/Search/)
+documentation for `geo_lite()` and the [Reverse
+API](https://nominatim.org/release-docs/latest/api/Reverse/)
+documentation for `reverse_geo_lite()`.
 
 ## Recommended packages
 

@@ -4,14 +4,17 @@
 #' Looks up addresses and other details for one or more OpenStreetMap (OSM)
 #' objects, such as nodes, ways or relations. Results are returned as an
 #' [`sf`][sf::st_sf] object. Use [geo_address_lookup()] to return a
-#' [tibble][dplyr::tibble] instead.
+#' [tibble][tibble::tbl_df] instead.
 #'
 #' @inherit geo_address_lookup details
 #'
 #' @inheritParams geo_address_lookup -full_results
 #' @inheritParams geo_lite_sf full_results points_only
 #'
-#' @inherit geo_lite_sf return
+#' @returns
+#' An [`sf`][sf::st_sf] object containing only matched IDs. If no IDs match
+#' or the download fails, each requested ID has a row with
+#' a `POINT EMPTY` geometry.
 #'
 #' @inheritSection geo_lite_sf About geometry types
 #'

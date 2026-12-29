@@ -66,11 +66,12 @@ Nominatim server. Defaults to
 \code{list(countrycodes = "US")}. See \strong{Details}.}
 }
 \value{
-A \code{\link[dplyr:tibble]{tibble}} with the results that match the query.
+A \link[tibble:tbl_df]{tibble} with one row per match. If a query returns no
+matches or the download fails, its row contains \code{NA} coordinates.
 }
 \description{
 Searches for addresses already split into components and returns matching
-results as a \link[dplyr:tibble]{tibble}. Use \code{\link[=geo_lite_struct_sf]{geo_lite_struct_sf()}} to return
+results as a \link[tibble:tbl_df]{tibble}. Use \code{\link[=geo_lite_struct_sf]{geo_lite_struct_sf()}} to return
 an \code{\link[sf:st_sf]{sf}} object instead.
 
 This function performs the \strong{structured address search} described in the
@@ -79,8 +80,8 @@ perform a free-form search, use \code{\link[=geo_lite]{geo_lite()}}.
 }
 \details{
 A structured address search accepts an address already split into components.
-Each argument represents an address field. All components are optional, so
-provide only those relevant to the address you want to find.
+Supply one address per call. Only the first value of each component is used.
+Provide at least one component to run a search.
 
 See \url{https://nominatim.org/release-docs/latest/api/Search/} for additional
 parameters to pass to \code{custom_query}.

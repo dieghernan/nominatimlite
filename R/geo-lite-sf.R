@@ -3,7 +3,7 @@
 #' @description
 #' Searches for addresses supplied as a character vector and returns matching
 #' results as an [`sf`][sf::st_sf] object. Use [geo_lite()] to return a
-#' [tibble][dplyr::tibble] instead.
+#' [tibble][tibble::tbl_df] instead.
 #'
 #' This function performs the **free-form address search** described in the
 #' [API endpoint](https://nominatim.org/release-docs/latest/api/Search/).
@@ -20,8 +20,7 @@
 #' rivers and roads are returned as lines and amenities may still be returned
 #' as points.
 #'
-#' This function is vectorized, allowing multiple addresses to be searched.
-#' With `points_only = FALSE`, multiple geometry types may be returned.
+#' With `points_only = FALSE`, results may include several geometry types.
 #'
 #' @param full_results A logical value indicating whether to return all
 #'   available fields from the Nominatim API. If `FALSE`, only query metadata,
@@ -32,7 +31,8 @@
 #' @inheritParams geo_lite
 #'
 #' @returns
-#' An [`sf`][sf::st_sf] object with the results that match the query.
+#' An [`sf`][sf::st_sf] object with one row per match. If a query returns no
+#' matches or the download fails, its row contains a `POINT EMPTY` geometry.
 #'
 #' @family geocoding
 #' @family spatial
@@ -124,9 +124,12 @@ geo_lite_sf <- function(
   all_res
 }
 
-#' @inheritParams geo_lite
+#' Geocode one free-form address as an `sf` object
+#'
+#' @param address A single-line address to search for.
+#' @inheritParams geo_lite_sf
+#' @inherit geo_lite_sf return
 #' @noRd
-
 geo_lite_sf_single <- function(
   address,
   limit = 1,

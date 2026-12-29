@@ -6,7 +6,7 @@
 \alias{osm_amenities}
 \title{OpenStreetMap amenities}
 \format{
-A \link[dplyr:tibble]{tibble} with
+A \link[tibble:tbl_df]{tibble} with
 140 rows and
 three columns:
 \describe{

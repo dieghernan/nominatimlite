@@ -53,11 +53,12 @@ bar when processing multiple queries.}
 \code{list(countrycodes = "US")}. See \strong{Details}.}
 }
 \value{
-A \code{\link[dplyr:tibble]{tibble}} with the results that match the query.
+A \link[tibble:tbl_df]{tibble} with one row per match. If a query returns no
+matches or the download fails, its row contains \code{NA} coordinates.
 }
 \description{
 Searches for addresses supplied as a character vector and returns matching
-results as a \link[dplyr:tibble]{tibble}. Use \code{\link[=geo_lite_sf]{geo_lite_sf()}} to return an
+results as a \link[tibble:tbl_df]{tibble}. Use \code{\link[=geo_lite_sf]{geo_lite_sf()}} to return an
 \code{\link[sf:st_sf]{sf}} object instead.
 
 This function performs the \strong{free-form address search} described in the

@@ -63,12 +63,13 @@ geometries. If \code{FALSE}, the API may return other geometry types. See
 \strong{About geometry types}.}
 }
 \value{
-An \code{\link[sf:st_sf]{sf}} object with the results that match the query.
+An \code{\link[sf:st_sf]{sf}} object with one row per match. If a query returns no
+matches or the download fails, its row contains a \verb{POINT EMPTY} geometry.
 }
 \description{
 Searches for addresses already split into components and returns matching
 results as an \code{\link[sf:st_sf]{sf}} object. Use \code{\link[=geo_lite_struct]{geo_lite_struct()}} to return a
-\link[dplyr:tibble]{tibble} instead.
+\link[tibble:tbl_df]{tibble} instead.
 
 This function performs the \strong{structured address search} described in the
 \href{https://nominatim.org/release-docs/latest/api/Search/}{API endpoint}. To
@@ -76,8 +77,8 @@ perform a free-form search, use \code{\link[=geo_lite_sf]{geo_lite_sf()}}.
 }
 \details{
 A structured address search accepts an address already split into components.
-Each argument represents an address field. All components are optional, so
-provide only those relevant to the address you want to find.
+Supply one address per call. Only the first value of each component is used.
+Provide at least one component to run a search.
 
 See \url{https://nominatim.org/release-docs/latest/api/Search/} for additional
 parameters to pass to \code{custom_query}.
@@ -93,8 +94,7 @@ feature. Administrative areas and major buildings are returned as polygons,
 rivers and roads are returned as lines and amenities may still be returned
 as points.
 
-This function is vectorized, allowing multiple addresses to be searched.
-With \code{points_only = FALSE}, multiple geometry types may be returned.
+With \code{points_only = FALSE}, results may include several geometry types.
 }
 
 \examples{

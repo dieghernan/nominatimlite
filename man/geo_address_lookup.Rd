@@ -49,12 +49,14 @@ Nominatim server. Defaults to
 \code{list(countrycodes = "US")}. See \strong{Details}.}
 }
 \value{
-A \code{\link[dplyr:tibble]{tibble}} with the results that match the query.
+A \link[tibble:tbl_df]{tibble} containing only matched IDs. If no IDs match
+or the download fails, each requested ID has a row with
+\code{NA} coordinates.
 }
 \description{
 Looks up addresses and other details for one or more OpenStreetMap (OSM)
 objects, such as nodes, ways or relations. Results are returned as a
-\link[dplyr:tibble]{tibble}. Use \code{\link[=geo_address_lookup_sf]{geo_address_lookup_sf()}} to return an
+\link[tibble:tbl_df]{tibble}. Use \code{\link[=geo_address_lookup_sf]{geo_address_lookup_sf()}} to return an
 \code{\link[sf:st_sf]{sf}} object instead.
 }
 \details{

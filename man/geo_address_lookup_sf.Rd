@@ -46,13 +46,15 @@ geometries. If \code{FALSE}, the API may return other geometry types. See
 \strong{About geometry types}.}
 }
 \value{
-An \code{\link[sf:st_sf]{sf}} object with the results that match the query.
+An \code{\link[sf:st_sf]{sf}} object containing only matched IDs. If no IDs match
+or the download fails, each requested ID has a row with
+a \verb{POINT EMPTY} geometry.
 }
 \description{
 Looks up addresses and other details for one or more OpenStreetMap (OSM)
 objects, such as nodes, ways or relations. Results are returned as an
 \code{\link[sf:st_sf]{sf}} object. Use \code{\link[=geo_address_lookup]{geo_address_lookup()}} to return a
-\link[dplyr:tibble]{tibble} instead.
+\link[tibble:tbl_df]{tibble} instead.
 }
 \details{
 See \url{https://nominatim.org/release-docs/latest/api/Lookup/} for additional
@@ -69,8 +71,7 @@ feature. Administrative areas and major buildings are returned as polygons,
 rivers and roads are returned as lines and amenities may still be returned
 as points.
 
-This function is vectorized, allowing multiple addresses to be searched.
-With \code{points_only = FALSE}, multiple geometry types may be returned.
+With \code{points_only = FALSE}, results may include several geometry types.
 }
 
 \examples{

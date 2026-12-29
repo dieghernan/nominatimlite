@@ -2,7 +2,7 @@
 #'
 #' @description
 #' Searches for addresses supplied as a character vector and returns matching
-#' results as a [tibble][dplyr::tibble]. Use [geo_lite_sf()] to return an
+#' results as a [tibble][tibble::tbl_df]. Use [geo_lite_sf()] to return an
 #' [`sf`][sf::st_sf] object instead.
 #'
 #' This function performs the **free-form address search** described in the
@@ -37,7 +37,8 @@
 #'   `list(countrycodes = "US")`. See **Details**.
 #'
 #' @returns
-#' A [`tibble`][dplyr::tibble] with the results that match the query.
+#' A [tibble][tibble::tbl_df] with one row per match. If a query returns no
+#' matches or the download fails, its row contains `NA` coordinates.
 #'
 #' @seealso
 #' [reverse_geo_lite()] for reverse geocoding coordinates,
@@ -102,9 +103,12 @@ geo_lite <- function(
   all_res
 }
 
+#' Geocode one free-form address
+#'
+#' @param address A single-line address to search for.
 #' @inheritParams geo_lite
+#' @inherit geo_lite return
 #' @noRd
-
 geo_lite_single <- function(
   address,
   lat = "lat",

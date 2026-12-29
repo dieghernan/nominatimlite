@@ -4,14 +4,17 @@
 #' Looks up OpenStreetMap [amenities][osm_amenities] within a bounding box of
 #' the form `(xmin, ymin, xmax, ymax)`. Results are returned as an
 #' [`sf`][sf::st_sf] object. Use [geo_amenity()] to return a
-#' [tibble][dplyr::tibble] instead.
+#' [tibble][tibble::tbl_df] instead.
 #'
 #' @inherit geo_amenity details
 #'
 #' @inheritParams geo_amenity -full_results
 #' @inheritParams geo_lite_sf full_results points_only
 #'
-#' @inherit geo_lite_sf return
+#' @returns
+#' An [`sf`][sf::st_sf] object with one row per match. With `strict = FALSE`,
+#' a query with no matches or a failed download produces a row with
+#' a `POINT EMPTY` geometry.
 #'
 #' @inheritSection geo_lite_sf About geometry types
 #'

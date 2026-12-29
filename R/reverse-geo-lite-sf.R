@@ -2,17 +2,21 @@
 #'
 #' @description
 #' Reverse geocodes latitude and longitude coordinates and returns matching
-#' results as an [`sf`][sf::st_sf] object. Latitude values must be in
-#' \eqn{\left[-90, 90 \right]} and longitude values in
-#' \eqn{\left[-180, 180 \right]}. Use [reverse_geo_lite()] to return a
-#' [tibble][dplyr::tibble] instead.
+#' results as an [`sf`][sf::st_sf] object. Use [reverse_geo_lite()] to return a
+#' [tibble][tibble::tbl_df] instead.
 #'
 #' @inherit reverse_geo_lite details
 #'
-#' @inheritParams reverse_geo_lite -full_results
+#' @param return_coords A logical value indicating whether to include the
+#'   coordinates used for the query. With `full_results = TRUE`, these
+#'   coordinates are always included.
+#' @inheritParams reverse_geo_lite -full_results -return_coords
 #' @inheritParams geo_lite_sf full_results points_only
 #'
-#' @inherit geo_lite_sf return
+#' @returns
+#' An [`sf`][sf::st_sf] object with one row per coordinate pair. If no match
+#' is found or the download fails, the row contains the query coordinates,
+#' an `NA` address and a `POINT EMPTY` geometry.
 #'
 #' @inheritSection reverse_geo_lite About zooming
 #' @inheritSection geo_lite_sf About geometry types
@@ -115,7 +119,12 @@ reverse_geo_lite_sf <- function(
 
   all_res
 }
+#' Reverse geocode one coordinate pair as an `sf` object
+#'
+#' @param lat_cap Latitude clamped to `[-90, 90]`.
+#' @param long_cap Longitude clamped to `[-180, 180]`.
 #' @inheritParams reverse_geo_lite_sf
+#' @inherit reverse_geo_lite_sf return
 #' @noRd
 reverse_geo_lite_sf_single <- function(
   lat_cap,

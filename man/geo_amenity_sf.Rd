@@ -51,22 +51,24 @@ bar when processing multiple queries.}
 \item{custom_query}{A named list of additional API parameters, for example
 \code{list(countrycodes = "US")}. See \strong{Details}.}
 
-\item{strict}{A logical value indicating whether to keep only results inside
-\code{bbox}. If \code{FALSE} (the default), Nominatim may return results outside the
-bounding box.}
+\item{strict}{A logical value. Both settings restrict the API search to
+\code{bbox}. If \code{TRUE}, an additional local filter keeps only results whose
+geometries intersect \code{bbox}.}
 
 \item{points_only}{A logical value indicating whether to return only point
 geometries. If \code{FALSE}, the API may return other geometry types. See
 \strong{About geometry types}.}
 }
 \value{
-An \code{\link[sf:st_sf]{sf}} object with the results that match the query.
+An \code{\link[sf:st_sf]{sf}} object with one row per match. With \code{strict = FALSE},
+a query with no matches or a failed download produces a row with
+a \verb{POINT EMPTY} geometry.
 }
 \description{
 Looks up OpenStreetMap \link[=osm_amenities]{amenities} within a bounding box of
 the form \verb{(xmin, ymin, xmax, ymax)}. Results are returned as an
 \code{\link[sf:st_sf]{sf}} object. Use \code{\link[=geo_amenity]{geo_amenity()}} to return a
-\link[dplyr:tibble]{tibble} instead.
+\link[tibble:tbl_df]{tibble} instead.
 }
 \details{
 Bounding boxes can be located using online tools such as
@@ -89,8 +91,7 @@ feature. Administrative areas and major buildings are returned as polygons,
 rivers and roads are returned as lines and amenities may still be returned
 as points.
 
-This function is vectorized, allowing multiple addresses to be searched.
-With \code{points_only = FALSE}, multiple geometry types may be returned.
+With \code{points_only = FALSE}, results may include several geometry types.
 }
 
 \examples{

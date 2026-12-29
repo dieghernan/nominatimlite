@@ -3,7 +3,7 @@
 #' @description
 #' Looks up addresses and other details for one or more OpenStreetMap (OSM)
 #' objects, such as nodes, ways or relations. Results are returned as a
-#' [tibble][dplyr::tibble]. Use [geo_address_lookup_sf()] to return an
+#' [tibble][tibble::tbl_df]. Use [geo_address_lookup_sf()] to return an
 #' [`sf`][sf::st_sf] object instead.
 #'
 #' @details
@@ -17,7 +17,10 @@
 #'   (`"W"`) and relation (`"R"`). A single value is recycled.
 #'
 #' @inheritParams geo_lite
-#' @inherit geo_lite return
+#' @returns
+#' A [tibble][tibble::tbl_df] containing only matched IDs. If no IDs match
+#' or the download fails, each requested ID has a row with
+#' `NA` coordinates.
 #'
 #' @seealso
 #' [geo_lite()] for finding objects when their OSM identifiers are unknown.
