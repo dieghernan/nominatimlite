@@ -153,11 +153,11 @@ sev <- reverse_geo_lite(
 
 dplyr::glimpse(sev)
 #> Rows: 2
-#> Columns: 48
+#> Columns: 47
 #> $ address                            <chr> "United States", "United Kingdom"
 #> $ lat                                <dbl> 39.78373, 54.70235
 #> $ lon                                <dbl> -100.445882, -3.276575
-#> $ place_id                           <int> 51484763, 274782588
+#> $ place_id                           <int> 52489199, 275211732
 #> $ licence                            <chr> "Data © OpenStreetMap contributors,…
 #> $ osm_type                           <chr> "relation", "relation"
 #> $ osm_id                             <int> 148838, 62149
@@ -193,12 +193,11 @@ dplyr::glimpse(sev)
 #> $ `extratags.short_official_name:en` <chr> "U.S.A.", NA
 #> $ extratags.admin_level              <chr> "2", "2"
 #> $ boundingbox                        <list> <-14.76084, 71.58895, -180.00000, 1…
-#> $ extratags.sqkm                     <chr> NA, "243610"
 #> $ `extratags.ref:gss`                <chr> NA, "K02000001"
+#> $ extratags.website                  <chr> NA, "https://www.gov.uk"
 #> $ extratags.currency                 <chr> NA, "GBP"
 #> $ extratags.timezone                 <chr> NA, "Europe/London"
 #> $ extratags.native_name              <chr> NA, "United Kingdom of Great Britai…
-#> $ extratags.linked_place             <chr> NA, "country"
 #> $ `extratags.native_name:da`         <chr> NA, "Det Forenede Kongerige Storbri…
 #> $ `extratags.native_name:es`         <chr> NA, "Reino Unido de Gran Bretaña e …
 #> $ `extratags.native_name:vi`         <chr> NA, "Vương quốc Liên hiệp Anh và Bắ…
