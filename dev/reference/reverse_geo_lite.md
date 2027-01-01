@@ -157,7 +157,7 @@ dplyr::glimpse(sev)
 #> $ address                            <chr> "United States", "United Kingdom"
 #> $ lat                                <dbl> 39.78373, 54.70235
 #> $ lon                                <dbl> -100.445882, -3.276575
-#> $ place_id                           <int> 52489199, 275211732
+#> $ place_id                           <int> 52172514, 276157440
 #> $ licence                            <chr> "Data © OpenStreetMap contributors,…
 #> $ osm_type                           <chr> "relation", "relation"
 #> $ osm_id                             <int> 148838, 62149
